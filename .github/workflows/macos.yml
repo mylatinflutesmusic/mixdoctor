@@ -13,7 +13,7 @@ jobs:
     # (and last) x86_64 image; it is available until August 2027.
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Get the VST3 SDK (pinned)
         run: |
@@ -27,13 +27,32 @@ jobs:
 
       - name: Configure
         run: |
+          set -o pipefail
           cmake -S . -B build \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 \
-            -DCMAKE_OSX_ARCHITECTURES=x86_64
+            -DCMAKE_OSX_ARCHITECTURES=x86_64 2>&1 | tee configure.log
+          status=$?
+          if [ $status -ne 0 ]; then
+            # Turn the tail of the log into annotations: job logs need a login,
+            # annotations are public.
+            tail -n 40 configure.log | while IFS= read -r line; do
+              echo "::error::${line//$'\n'/ }"
+            done
+            exit $status
+          fi
 
       - name: Build
-        run: cmake --build build --config Release --parallel 4
+        run: |
+          set -o pipefail
+          cmake --build build --config Release --parallel 4 2>&1 | tee build.log
+          status=$?
+          if [ $status -ne 0 ]; then
+            grep -E "error:|Error|FAILED" build.log | tail -n 40 | while IFS= read -r line; do
+              echo "::error::${line//$'\n'/ }"
+            done
+            exit $status
+          fi
 
       - name: Check the binary really targets 10.13
         run: |
@@ -53,7 +72,7 @@ jobs:
     name: Engine known-answer check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
