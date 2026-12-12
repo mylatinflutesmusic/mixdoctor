@@ -140,12 +140,14 @@ std::string Engine::findScript ()
 	std::vector<std::string> candidates;
 	if (! moduleDir.empty ())
 	{
-		// macOS: Contents/MacOS            -> ../../Resources/engine
-		// Windows: Contents/x86_64-win    -> ../../Resources/engine
+		// macOS:   Contents/MacOS        -> ../Resources/engine
+		// Windows: Contents/x86_64-win   -> ../Resources/engine
+		candidates.push_back (paths::join (moduleDir, "../Resources/engine/mix_report.py"));
+		// Development builds keep the engine next to the binary.
+		candidates.push_back (paths::join (moduleDir, "engine/mix_report.py"));
+		// Older Windows bundles put Resources outside Contents.
 		candidates.push_back (paths::join (moduleDir,
 		                                   "../../Resources/engine/mix_report.py"));
-		candidates.push_back (paths::join (moduleDir, "engine/mix_report.py"));
-		candidates.push_back (paths::join (moduleDir, "../Resources/engine/mix_report.py"));
 	}
 	const std::string home = paths::homeDirectory ();
 	if (! home.empty ())

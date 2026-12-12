@@ -67,8 +67,16 @@ if(NOT MSVC)
 endif()
 
 # Ship the Python engine inside the plug-in bundle (Contents/Resources/engine).
+if(APPLE)
+    # X.vst3/Contents/Resources/engine
+    set(mixdoctor_engine_dir "$<TARGET_BUNDLE_CONTENT_DIR:AndeanMixDoctor>/Resources/engine")
+else()
+    # X.vst3/Contents/<arch>/../Resources/engine
+    set(mixdoctor_engine_dir "$<TARGET_FILE_DIR:AndeanMixDoctor>/../Resources/engine")
+endif()
+
 add_custom_command(TARGET AndeanMixDoctor POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/engine"
-            "$<TARGET_FILE_DIR:AndeanMixDoctor>/../Resources/engine"
+            "${mixdoctor_engine_dir}"
     COMMENT "[mixdoctor] copying analysis engine into the plug-in bundle")

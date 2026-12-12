@@ -43,8 +43,8 @@ jobs:
       - name: Check the binary really targets 10.13
         run: |
           set -e
-          find build -maxdepth 5 -name "*.vst3" -print
-          BIN="$(find build -type f -perm -u+x -path "*Contents/MacOS/*" | head -1)"
+          find build/VST3 -maxdepth 4 -name "*.vst3" -print
+          BIN="$(find "build/VST3/Release" -type f -perm -u+x -path "*Contents/MacOS/*" | head -1)"
           echo "binary: $BIN"
           test -n "$BIN"
           otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | head -30
@@ -53,8 +53,9 @@ jobs:
           MINOS="$(otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | grep -E "minos|version" | head -1 | tr -s " ")"
           echo "::notice::binary $BIN"
           echo "::notice::minimum macOS in the load command:$MINOS"
-          echo "::notice::engine $${ENGINE:-MISSING}"
+          echo "::notice::engine ${ENGINE:-MISSING}"
           test -n "$ENGINE"
+          test -f "$(dirname "$BIN")/../Resources/engine/mix_report.py"
 
       - name: Upload the plug-in
         uses: actions/upload-artifact@v4
