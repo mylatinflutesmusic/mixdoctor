@@ -49,8 +49,12 @@ jobs:
           test -n "$BIN"
           otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | head -30
           lipo -info "$BIN"
-          echo "engine inside the bundle:"
-          find build -name "mix_report.py"
+          ENGINE="$(find build -name "mix_report.py" | head -1)"
+          MINOS="$(otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | grep -E "minos|version" | head -1 | tr -s " ")"
+          echo "::notice::binary $BIN"
+          echo "::notice::minimum macOS in the load command:$MINOS"
+          echo "::notice::engine $${ENGINE:-MISSING}"
+          test -n "$ENGINE"
 
       - name: Upload the plug-in
         uses: actions/upload-artifact@v4
