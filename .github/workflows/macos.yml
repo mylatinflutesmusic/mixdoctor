@@ -43,16 +43,20 @@ jobs:
       - name: Check the binary really targets 10.13
         run: |
           set -e
-          BIN="build/VST3/Release/Andean Mix Doctor.vst3/Contents/MacOS/Andean Mix Doctor"
-          test -f "$BIN"
-          otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | head -20
+          find build -maxdepth 5 -name "*.vst3" -print
+          BIN="$(find build -type f -perm -u+x -path "*Contents/MacOS/*" | head -1)"
+          echo "binary: $BIN"
+          test -n "$BIN"
+          otool -l "$BIN" | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX" | head -30
           lipo -info "$BIN"
+          echo "engine inside the bundle:"
+          find build -name "mix_report.py"
 
       - name: Upload the plug-in
         uses: actions/upload-artifact@v4
         with:
           name: Andean-Mix-Doctor-macOS-x86_64
-          path: build/VST3/Release/Andean Mix Doctor.vst3
+          path: build/VST3/Release/*.vst3
 
       # A failed job's log needs a GitHub login to download.  Copying it to a
       # branch makes it readable, which is how this build gets diagnosed.
@@ -65,7 +69,8 @@ jobs:
           touch configure.log build.log
           tail -n 200 configure.log > ci-configure.log
           tail -n 400 build.log > ci-build.log
-          git add -f ci-configure.log ci-build.log
+          find build -maxdepth 5 -print > ci-layout.log || true
+          git add -f ci-configure.log ci-build.log ci-layout.log
           git commit -m "ci logs for ${GITHUB_SHA}" || true
           git push -f origin ci-logs
 
