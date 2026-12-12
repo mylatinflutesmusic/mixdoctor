@@ -38,7 +38,9 @@ jobs:
             -DCMAKE_OSX_ARCHITECTURES=x86_64 2>&1 | tee configure.log
 
       - name: Build
-        run: cmake --build build --config Release --parallel 4 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          cmake --build build --config Release --parallel 4 2>&1 | tee build.log
 
       - name: Check the binary really targets 10.13
         run: |

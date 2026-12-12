@@ -59,7 +59,7 @@ bool loadReport (const std::string& directory, Report& out)
 	if (report.lines.size () < 4)
 		return false;
 
-	std::ifstream metrics (dir / "metrics.txt");
+	std::ifstream metrics (paths::join (directory, "metrics.txt"));
 	while (metrics && std::getline (metrics, line))
 	{
 		if (! line.empty () && line.back () == '\r')
