@@ -21,6 +21,11 @@ endif()
 
 project(AndeanMixDoctor VERSION 1.0.0 LANGUAGES C CXX)
 
+# The VST3 SDK and VSTGUI contain Objective-C++ (.mm) files on macOS.
+if(APPLE)
+    enable_language(OBJCXX)
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
