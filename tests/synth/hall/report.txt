@@ -1,0 +1,84 @@
+hall.wav  .  30.0 s  .  44100 Hz  .  stereo
+Measured from the finished mix. These are estimates from the audio
+itself, not a session recall - confidence is noted where it matters.
+
+## 1. THE SHORT VERSION
+Master: -17.2 LUFS integrated, 0.0 LU loudness range, -1.9 dBTP true peak, crest 17.1 dB.
+A moderately conservative master - dynamics are still visible.
+Space: 0.8 s mid-band decay, 0 ms pre-delay - no measurable space.
+Echo: mono delay near 1505 ms.
+Image: -19.0 dB side-to-mid, correlation 0.98.
+Tone: -1.7 dB/octave tilt.
+
+## 2. LOUDNESS AND THE MASTER BUS   (high confidence)
+- Integrated loudness -17.2 LUFS; short-term range 0.0 LU.
+- Sample peak -1.9 dBFS, true peak -1.9 dBTP, RMS -19.0 dBFS, crest 17.1 dB.
+No flat-topping above -6 dBFS: the level was reached with a limiter or
+simply by recording hot, not by clipping the converters.
+Peak-to-loudness 15.3 dB: transients survive, so
+the master was treated gently.
+
+## 3. TONAL BALANCE / EQ CURVE   (medium-high confidence)
+Average tilt -1.7 dB/octave. Deviations from that
+smooth line are the engineer's EQ moves:
+  +10.3 dB bell around 80 Hz (low end)
+  +7.2 dB bell around 1250 Hz (upper mids)
+  +2.5 dB shelf around 16000 Hz (air)
+  +1.8 dB bell around 400 Hz (mud zone)
+  -9.2 dB dip around 160 Hz (low-mids)
+  -6.0 dB dip around 4000 Hz (presence)
+No clear high-pass: full-range low end was kept.
+Below 120 Hz the sides sit -38.3 dB: the low end
+was folded to mono - the usual trick for a solid bottom.
+Reading: bright, forward balance; the strongest single move is near 80 Hz (+10.3 dB).
+
+## 4. REVERB / SPACE   (medium confidence)
+No consistent decay could be isolated: the mix is either very dry, or
+it never stops long enough for a tail to be measured on its own.
+
+## 5. DELAY / ECHO   (medium confidence)
+MONO delay at 1505 ms.
+  spectral copy 1.00, L/R repeat offset 0 ms, feedback about 0 %.
+  Both channels repeat together: a centred echo that thickens the
+  source without moving it.
+
+## 6. COMPRESSION AND DYNAMICS   (medium confidence)
+- Overall level spread 12.2 dB (P95-P5 of 50 ms levels).
+- Level-transfer slope -1.08, an apparent ratio near -0.9:1 on the loud parts.
+Dynamic room per register: low 15.7 dB, mid 11.3 dB, high 22.4 dB.
+The mid register is the most controlled and the high the most
+open - the usual fingerprint of bus compression on this kind of material.
+No pumping between low end and mids: the compression is not being
+triggered by the bombo alone.
+Harmonic profile of the low-mid notes: even harmonics -6 dB, odd -8 dB below the
+  fundamental.
+That is a harmonically rich, dense profile - tape/valve colour, an
+exciter, or simply bright instruments close-mic'd. Weak evidence, so
+treat the saturation note as a hint only.
+
+## 7. STEREO IMAGE AND SPACIOUSNESS   (high confidence)
+- Side vs mid -19.0 dB; L/R correlation 0.98.
+- Mono fold-down costs 0.05 dB - phase-compatible.
+Sides by register: low -38.3 dB, mid -16.7 dB, air -17.3 dB.
+Pan lean (R minus L): low -0.0 dB, mid 0.0 dB, high -0.0 dB.
+
+## 8. TRICKS THE ENGINEER PROBABLY USED
+- A cut near 160 Hz to make room for the lead.
+- Bass and bombo forced to mono so the bottom stays solid while everything above stays wide.
+
+## 9. IF YOU WANT TO REBUILD THIS SOUND
+- Delay: mono at 1505 ms, feedback 0 %, low-cut the repeats near 300 Hz so they only add air.
+- Lead EQ: +6.0 dB near 80 Hz with a wide Q, and a matching dip on the accompaniment.
+- Carve 9.2 dB out around 160 Hz where the lead needs room.
+  Master: aim for about -17.2 LUFS with a true peak near -1.9 dBTP; that is the loudness/peak
+    relationship you hear here.
+
+## 10. THE ANDEAN READ
+Context, not measurement: Andean ensembles are usually tracked as a room
+with a few close mics, so one space appears on every instrument.
+- Mono low end keeps the bombo from smearing the bottom of the ensemble.
+- The tight loudness range says this was mastered for playback, not for concert-hall dynamics.
+
+Reverb, delay and compression readings are inferred from the finished
+stereo mix and can be fooled by dense arrangements. Treat them as
+directions to try, not as a session recall.

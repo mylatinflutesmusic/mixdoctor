@@ -1,0 +1,97 @@
+02 Sueños.wav  .  246.3 s  .  44100 Hz  .  stereo
+Measured from the finished mix. These are estimates from the audio
+itself, not a session recall - confidence is noted where it matters.
+
+## 1. THE SHORT VERSION
+Master: -20.3 LUFS integrated, 6.5 LU loudness range, -4.1 dBTP true peak, crest 18.8 dB.
+A quiet, dynamic master: this is an open, un-crushed mix, so the
+space and the arrangement carry the sound rather than limiting.
+Space: clear ambience, -9 dB of tail energy.
+Echo: mono delay near 151 ms.
+Image: -10.7 dB side-to-mid, correlation 0.84.
+Tone: -1.7 dB/octave tilt.
+
+## 2. LOUDNESS AND THE MASTER BUS   (high confidence)
+- Integrated loudness -20.3 LUFS; short-term range 6.5 LU.
+- Sample peak -4.4 dBFS, true peak -4.1 dBTP, RMS -23.2 dBFS, crest 18.8 dB.
+No flat-topping above -6 dBFS: the level was reached with a limiter or
+simply by recording hot, not by clipping the converters.
+Peak-to-loudness 15.9 dB: transients survive, so
+the master was treated gently.
+
+## 3. TONAL BALANCE / EQ CURVE   (medium-high confidence)
+Average tilt -1.7 dB/octave. Deviations from that
+smooth line are the engineer's EQ moves:
+  +6.6 dB bell around 630 Hz (body)
+  +4.4 dB bell around 200 Hz (low-mids)
+  -3.4 dB dip around 5000 Hz (sibilance)
+  -1.9 dB dip around 125 Hz (low-mids)
+No clear high-pass: full-range low end was kept.
+Below 120 Hz the sides sit -31.3 dB: the low end
+was folded to mono - the usual trick for a solid bottom.
+Reading: bright, forward balance; the strongest single move is near 630 Hz (+6.6 dB).
+
+## 4. REVERB / SPACE   (medium confidence)
+Ambience: -9 dB of energy still present 200-600 ms after attacks - the less negative, the
+  more tail there is
+between the notes. Below about -15 dB the mix is mostly close-mic'd.
+Tails overlap too much here to time a decay; the ambience figure
+above is what the mix itself supports.
+Pre-delay could not be measured reliably.
+Verdict: clear ambience. one shared space is audible without swamping the parts. Highs decay
+  faster than lows: a dark, natural tail.
+The tail shortens as it rises: a dark, natural hall, or a reverb
+with its high band damped. That is the classic 'church' sound and
+it is what makes an Andean ensemble breathe.
+Tail density (kurtosis 141.9) is high, so the repeats are discrete: slapback, spring or
+  gated rather than a smooth room.
+
+## 5. DELAY / ECHO   (validated on known-answer material)
+Echo at 151 ms.
+  Broadband match 0.06 (weak): the copy
+  appears in all three bands at one lag, which is what separates an
+  echo from a note played again.
+  Routing: centred. Both channels carry the same repeat, so it
+  thickens the source without moving it.
+  One clear repeat with no measurable second copy: no feedback
+  tail, just a single tap.
+  Short and single - a slapback for size rather than an effect.
+
+## 6. COMPRESSION AND DYNAMICS   (medium confidence)
+- Overall level spread 18.3 dB (P95-P5 of 50 ms levels).
+- Level-transfer slope 1.05, an apparent ratio near 1.0:1 on the loud parts.
+Dynamic room per register: low 27.1 dB, mid 17.9 dB, high 22.5 dB.
+The mid register is the most controlled and the low the most
+open - the usual fingerprint of bus compression on this kind of material.
+No pumping between low end and mids: the compression is not being
+triggered by the bombo alone.
+Harmonic profile of the low-mid notes: even harmonics -14 dB, odd -15 dB below the
+  fundamental.
+
+## 7. STEREO IMAGE AND SPACIOUSNESS   (high confidence)
+- Side vs mid -10.7 dB; L/R correlation 0.84.
+- Mono fold-down costs 0.35 dB - phase-compatible.
+Sides by register: low -31.3 dB, mid -9.8 dB, air -9.2 dB.
+Pan lean (R minus L): low 1.2 dB, mid -0.8 dB, high -3.0 dB.
+
+## 8. TRICKS THE ENGINEER PROBABLY USED
+- Short, close reverbs: size comes from the arrangement and the panning, not from a long tail.
+- A cut near 5000 Hz to make room for the lead.
+- Bass and bombo forced to mono so the bottom stays solid while everything above stays wide.
+
+## 9. IF YOU WANT TO REBUILD THIS SOUND
+- Reverb: a hall, decay 0.8 s, pre-delay n/a, about 10-18 % on the ensemble bus.
+- Delay: mono at 151 ms, feedback n/a, low-cut the repeats near 300 Hz so they only add air.
+- Lead EQ: +6.0 dB near 630 Hz with a wide Q, and a matching dip on the accompaniment.
+- Carve 3.4 dB out around 5000 Hz where the lead needs room.
+  Master: aim for about -20.3 LUFS with a true peak near -4.1 dBTP; that is the loudness/peak
+    relationship you hear here.
+
+## 10. THE ANDEAN READ
+Context, not measurement: Andean ensembles are usually tracked as a room
+with a few close mics, so one space appears on every instrument.
+- Mono low end keeps the bombo from smearing the bottom of the ensemble.
+
+Reverb, delay and compression readings are inferred from the finished
+stereo mix and can be fooled by dense arrangements. Treat them as
+directions to try, not as a session recall.

@@ -1,0 +1,12 @@
+# Build output and the VST3 SDK (the workflow fetches it at a pinned commit).
+build/
+third_party/
+peaks/
+
+# Python
+__pycache__/
+*.pyc
+
+# Audio: the synth fixtures are the only WAV files kept in git.
+*.wav
+!tests/synth/*.wav

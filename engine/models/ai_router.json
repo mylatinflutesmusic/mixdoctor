@@ -1,0 +1,29 @@
+{
+  "model": "engine/models/ai_router.pt",
+  "val_l1": 0.115,
+  "steps": 900,
+  "batch": 6,
+  "crop_frames": 128,
+  "train_clips": 120,
+  "val_clips": 20,
+  "train_seeds": [
+    0,
+    119
+  ],
+  "val_seeds": [
+    1000,
+    1019
+  ],
+  "clip_seconds": 6.0,
+  "mel_bands": 128,
+  "classes": [
+    "quena",
+    "sampona",
+    "charango",
+    "guitar",
+    "violin",
+    "rest"
+  ],
+  "trained_at": "2026-11-26 18:38",
+  "train_seconds": 1197.1
+}

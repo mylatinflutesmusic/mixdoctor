@@ -1,0 +1,94 @@
+echo.wav  .  30.0 s  .  44100 Hz  .  stereo
+Measured from the finished mix. These are estimates from the audio
+itself, not a session recall - confidence is noted where it matters.
+
+## 1. THE SHORT VERSION
+Master: -21.3 LUFS integrated, 1.4 LU loudness range, -4.5 dBTP true peak, crest 19.1 dB.
+A quiet, dynamic master: this is an open, un-crushed mix, so the
+space and the arrangement carry the sound rather than limiting.
+Space: fairly dry, -16 dB of tail energy.
+Echo: mono delay near 375 ms.
+Image: -21.6 dB side-to-mid, correlation 0.99.
+Tone: 0.6 dB/octave tilt.
+
+## 2. LOUDNESS AND THE MASTER BUS   (high confidence)
+- Integrated loudness -21.3 LUFS; short-term range 1.4 LU.
+- Sample peak -4.9 dBFS, true peak -4.5 dBTP, RMS -24.0 dBFS, crest 19.1 dB.
+No flat-topping above -6 dBFS: the level was reached with a limiter or
+simply by recording hot, not by clipping the converters.
+Peak-to-loudness 16.5 dB: transients survive, so
+the master was treated gently.
+
+## 3. TONAL BALANCE / EQ CURVE   (medium-high confidence)
+Average tilt 0.6 dB/octave. Deviations from that
+smooth line are the engineer's EQ moves:
+  +21.7 dB bell around 315 Hz (mud zone)
+  -6.1 dB dip around 1250 Hz (upper mids)
+No clear high-pass: full-range low end was kept.
+Below 120 Hz the sides sit -20.7 dB: the low end
+was folded to mono - the usual trick for a solid bottom.
+Reading: bright, forward balance; the strongest single move is near 315 Hz (+21.7 dB).
+
+## 4. REVERB / SPACE   (medium confidence)
+Ambience: -16 dB of energy still present 200-600 ms after attacks - the less negative, the
+  more tail there is
+between the notes. Below about -15 dB the mix is mostly close-mic'd.
+Tails overlap too much here to time a decay; the ambience figure
+above is what the mix itself supports.
+Pre-delay could not be measured reliably.
+Verdict: fairly dry. close mics dominate; the room is only a hint.
+Low and high decay together: an even, controlled tail.
+Tail density (kurtosis 45.2) is high, so the repeats are discrete: slapback, spring or gated
+  rather than a smooth room.
+
+## 5. DELAY / ECHO   (validated on known-answer material)
+Echo at 375 ms.
+  Broadband match 0.18 (strong): the copy
+  appears in all three bands at one lag, which is what separates an
+  echo from a note played again.
+  Routing: centred. Both channels carry the same repeat, so it
+  thickens the source without moving it.
+  One clear repeat with no measurable second copy: no feedback
+  tail, just a single tap.
+
+## 6. COMPRESSION AND DYNAMICS   (medium confidence)
+- Overall level spread 23.7 dB (P95-P5 of 50 ms levels).
+- Level-transfer slope 0.04, an apparent ratio near 24.5:1 on the loud parts.
+Dynamic room per register: low 20.9 dB, mid 21.2 dB, high 35.0 dB.
+The low register is the most controlled and the high the most
+open - the usual fingerprint of bus compression on this kind of material.
+No pumping between low end and mids: the compression is not being
+triggered by the bombo alone.
+Harmonic profile of the low-mid notes: even harmonics -39 dB, odd -42 dB below the
+  fundamental.
+
+## 7. STEREO IMAGE AND SPACIOUSNESS   (high confidence)
+- Side vs mid -21.6 dB; L/R correlation 0.99.
+- Mono fold-down costs 0.03 dB - phase-compatible.
+Sides by register: low -20.7 dB, mid -22.0 dB, air -21.5 dB.
+Pan lean (R minus L): low -0.4 dB, mid -0.4 dB, high -0.5 dB.
+
+## 8. TRICKS THE ENGINEER PROBABLY USED
+- A shared long reverb (1.4 s) with a n/a pre-delay: one space holds the ensemble together.
+- A cut near 1250 Hz to make room for the lead.
+- Bass and bombo forced to mono so the bottom stays solid while everything above stays wide.
+
+## 9. IF YOU WANT TO REBUILD THIS SOUND
+- Reverb: a hall, decay 1.4 s, pre-delay n/a, about 20-30 % on the ensemble bus.
+- Delay: mono at 375 ms, feedback n/a, low-cut the repeats near 300 Hz so they only add air.
+- Lead EQ: +6.0 dB near 315 Hz with a wide Q, and a matching dip on the accompaniment.
+- Carve 6.1 dB out around 1250 Hz where the lead needs room.
+  Master: aim for about -21.3 LUFS with a true peak near -4.5 dBTP; that is the loudness/peak
+    relationship you hear here.
+
+## 10. THE ANDEAN READ
+Context, not measurement: Andean ensembles are usually tracked as a room
+with a few close mics, so one space appears on every instrument.
+  The long shared tail fits a church or hall date, or a single plate printed across the
+    ensemble.
+- Mono low end keeps the bombo from smearing the bottom of the ensemble.
+- The tight loudness range says this was mastered for playback, not for concert-hall dynamics.
+
+Reverb, delay and compression readings are inferred from the finished
+stereo mix and can be fooled by dense arrangements. Treat them as
+directions to try, not as a session recall.
