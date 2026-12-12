@@ -3,6 +3,7 @@ name: macOS build (High Sierra 10.13)
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -27,7 +28,6 @@ jobs:
           git fetch --depth 1 origin 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
           git checkout FETCH_HEAD
           git submodule update --init --recursive --depth 1
-          ls vstgui4 | head -3
 
       - name: Configure
         run: |
@@ -59,11 +59,63 @@ jobs:
           test -n "$ENGINE"
           test -f "$(dirname "$BIN")/../Resources/engine/mix_report.py"
 
+      - name: Zip the plug-in
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -e
+          ZIP="Andean-Mix-Doctor-${GITHUB_REF_NAME}-macOS-x86_64.zip"
+          ditto -c -k --keepParent "build/VST3/Release/Andean Mix Doctor.vst3" "$ZIP"
+          ls -lh "$ZIP"
+          unzip -l "$ZIP" | head -10
+
       - name: Upload the plug-in
         uses: actions/upload-artifact@v4
         with:
           name: Andean-Mix-Doctor-macOS-x86_64
           path: build/VST3/Release/*.vst3
+          if-no-files-found: error
+
+      # A tag makes a public Release.  Release files download without a login
+      # and do not expire, unlike build artifacts.
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="${GITHUB_REF_NAME}"
+          ZIP="Andean-Mix-Doctor-${TAG}-macOS-x86_64.zip"
+          cat > notes.md <<'NOTES'
+          Andean Mix Doctor for macOS 10.13 High Sierra and newer, Intel (x86_64).
+
+          **Install:** unzip, then copy `Andean Mix Doctor.vst3` to
+          `~/Library/Audio/Plug-Ins/VST3/` and rescan in your DAW.
+
+          **Python needed:** the plug-in runs its measuring script with Python 3.
+          Install Python 3.11 from python.org, then:
+
+          ```
+          pip3 install numpy scipy soundfile
+          ```
+
+          Newer Python or newer numpy/scipy wheels may refuse to install on
+          10.13. Set `MIXDOC_PYTHON` to a full interpreter path if the plug-in
+          cannot find `python3`.
+
+          **State:** built and checked by GitHub Actions, but not yet run in a
+          DAW on a real High Sierra Mac. The binary asks for macOS 10.13.
+
+          Intel only. It does not run on Apple Silicon, and it is not a
+          universal binary.
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --title "Andean Mix Doctor ${TAG#v} (macOS 10.13, Intel)" \
+              --notes-file notes.md
+          fi
+          gh release view "$TAG" --json url,assets --jq '.url, (.assets[] | "\(.name) \(.size)")'
 
       # A failed job's log needs a GitHub login to download.  Copying it to a
       # branch makes it readable, which is how this build gets diagnosed.
