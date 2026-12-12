@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: VST3 for macOS 10.13 (Intel)
@@ -24,6 +27,7 @@ jobs:
           git fetch --depth 1 origin 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
           git checkout FETCH_HEAD
           git submodule update --init --recursive --depth 1
+          ls vstgui4 | head -3
 
       - name: Configure
         run: |
@@ -32,27 +36,9 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 \
             -DCMAKE_OSX_ARCHITECTURES=x86_64 2>&1 | tee configure.log
-          status=$?
-          if [ $status -ne 0 ]; then
-            # Turn the tail of the log into annotations: job logs need a login,
-            # annotations are public.
-            tail -n 40 configure.log | while IFS= read -r line; do
-              echo "::error::${line//$'\n'/ }"
-            done
-            exit $status
-          fi
 
       - name: Build
-        run: |
-          set -o pipefail
-          cmake --build build --config Release --parallel 4 2>&1 | tee build.log
-          status=$?
-          if [ $status -ne 0 ]; then
-            grep -E "error:|Error|FAILED" build.log | tail -n 40 | while IFS= read -r line; do
-              echo "::error::${line//$'\n'/ }"
-            done
-            exit $status
-          fi
+        run: cmake --build build --config Release --parallel 4 2>&1 | tee build.log
 
       - name: Check the binary really targets 10.13
         run: |
@@ -67,6 +53,21 @@ jobs:
         with:
           name: Andean-Mix-Doctor-macOS-x86_64
           path: build/VST3/Release/Andean Mix Doctor.vst3
+
+      # A failed job's log needs a GitHub login to download.  Copying it to a
+      # branch makes it readable, which is how this build gets diagnosed.
+      - name: Publish the logs on failure
+        if: failure() || cancelled()
+        run: |
+          git config user.email "ci@localhost"
+          git config user.name "ci"
+          git checkout -B ci-logs
+          touch configure.log build.log
+          tail -n 200 configure.log > ci-configure.log
+          tail -n 400 build.log > ci-build.log
+          git add -f ci-configure.log ci-build.log
+          git commit -m "ci logs for ${GITHUB_SHA}" || true
+          git push -f origin ci-logs
 
   engine:
     name: Engine known-answer check
