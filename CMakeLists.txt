@@ -47,10 +47,18 @@ set(mixdoctor_sources
     source/version_mixdoctor.h
     source/wavio.cpp
     source/wavio.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vst3sdk/public.sdk/source/main/dllmain.cpp
     # Not part of the prebuilt 'sdk' target, but SingleComponentEffect lives here.
     ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vst3sdk/public.sdk/source/vst/vstsinglecomponenteffect.cpp
 )
+
+# The bundle entry point differs per platform.
+if(WIN32)
+    list(APPEND mixdoctor_sources
+        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vst3sdk/public.sdk/source/main/dllmain.cpp)
+elseif(APPLE)
+    list(APPEND mixdoctor_sources
+        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vst3sdk/public.sdk/source/main/macmain.cpp)
+endif()
 
 smtg_add_vst3plugin(AndeanMixDoctor
     PACKAGE_NAME "Andean Mix Doctor"
